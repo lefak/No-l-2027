@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Noël et Bonne Année 2027</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #001b13, #003d2b, #00150e);
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.container {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  max-width: 720px;
+  padding: 35px 20px;
+  text-align: center;
+  border: 3px solid #d6ad50;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #06452e, #00291d, #063c29);
+  box-shadow: 0 0 30px rgba(255, 205, 90, .35);
+}
+
+.container > *:not(.snow) {
+  position: relative;
+  z-index: 2;
+}
+
+.decor {
+  color: #ffe5a0;
+  font-size: 28px;
+  margin: 10px;
+}
+
+h1 {
+  color: #ffe7a6;
+  font-size: clamp(28px, 7vw, 45px);
+  text-shadow: 0 0 15px #dcae43;
+  margin: 15px 0;
+}
+
+.name {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  color: #fff0b5;
+  font-size: clamp(24px, 6vw, 38px);
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 18px 0;
+  transform-style: preserve-3d;
+  animation: arnoldRotation 5s linear infinite;
+  text-shadow: 0 0 12px rgba(255,215,100,.55);
+}
+
+@keyframes arnoldRotation {
+  from {
+    transform: perspective(800px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(800px) rotateY(360deg);
+  }
+}
+
+.intro {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.tree {
+  font-size: 75px;
+  margin: 15px 0;
+  animation: treeGlow 2s infinite alternate;
+}
+
+@keyframes treeGlow {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+.year {
+  display: inline-block;
+  font-size: clamp(35px, 9vw, 58px);
+  font-weight: bold;
+  background: linear-gradient(90deg, #fff0a8, #d99b24, #ffffff, #e6b94f);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: yearMagic 4s ease-in-out infinite,
+             yearFloat 3s ease-in-out infinite;
+}
+
+@keyframes yearMagic {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+@keyframes yearFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.message {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.celebration {
+  font-size: 35px;
+  margin: 20px 0;
+}
+
+.wishes {
+  color: #ffe7a6;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 22px;
+  margin: 9px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffe8a0, #d9a52d);
+  color: #153322;
+  box-shadow: 0 5px 15px rgba(0,0,0,.3);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.gift-message {
+  display: none;
+  margin: 20px auto;
+  padding: 22px;
+  max-width: 520px;
+  border: 2px solid #f2cf72;
+  border-radius: 18px;
+  background: rgba(255, 235, 175, .12);
+  line-height: 1.7;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.gift-message h2 {
+  color: #ffe6a0;
+}
+
+.signature {
+  color: #ffe6a0;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 28px;
+}
+
+footer {
+  margin-top: 20px;
+  color: #d7c58e;
+  font-size: 13px;
+}
+
+.snow {
+  position: absolute;
+  top: -35px;
+  z-index: 1;
+  pointer-events: none;
+  color: white;
+  text-shadow: 0 0 8px white;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(35px, 850px, 0) rotate(360deg);
+  }
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 999;
+  pointer-events: none;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="decor">✦ ✨ ✦</div>
+
+  <h1>Joyeux Noël !</h1>
+
+  <div class="name">ARNOLD_LEFA_K</div>
+
+  <p class="intro">
+    Vous souhaite une joyeuse fête de Noël et une merveilleuse
+  </p>
+
+  <div class="tree">🎄</div>
+
+  <div class="year">Bonne Année 2027</div>
+
+  <div class="message">
+    <p>
+      Que cette nouvelle année soit remplie de paix, de santé,
+      d'amour, de bonheur et de succès.
+    </p>
+
+    <p>
+      Que vos familles soient protégées, que vos projets se réalisent
+      et que chaque jour vous apporte une nouvelle raison de sourire.
+    </p>
+
+    <p>
+      Que la lumière, l'espoir et la prospérité vous accompagnent
+      tout au long de cette année.
+    </p>
+  </div>
+
+  <div class="celebration">🎁 ✨ 🎆</div>
+
+  <div class="wishes">JOYEUSES FÊTES À TOUS !</div>
+
+  <button onclick="openGift()">🎁 OUVRIR MON CADEAU</button>
+
+  <div class="gift-message" id="giftMessage">
+    <h2>🎉 SURPRISE ! 🎉</h2>
+    <div style="font-size:55px;">🎁</div>
+
+    <h3>Ce cadeau est pour toi !</h3>
+
+    <p>
+      Que l'année 2027 t'apporte une santé solide, un bonheur immense,
+      beaucoup d'amour, la réussite et la réalisation de tes plus beaux rêves.
+    </p>
+
+    <p>
+      Avec affection, Lefa_Kayembe ❤️
+    </p>
+  </div>
+
+  <button onclick="sharePage()">↗ PARTAGER MES VŒUX</button>
+
+  <button onclick="shareWhatsApp()">WhatsApp — PARTAGER</button>
+
+  <div class="signature">Lefa_Kayembe</div>
+
+  <footer> Noël 2026 • Bonne Année 2027 </footer>
+
+</div>
+
+<script>
+const container = document.querySelector(".container");
+
+for (let i = 0; i < 140; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = ["❄", "❅", "❆", "✧"][Math.floor(Math.random() * 4)];
+  snow.style.left = Math.random() * 100 + "%";
+  snow.style.fontSize = (9 + Math.random() * 20) + "px";
+  snow.style.animationDuration = (5 + Math.random() * 12) + "s";
+  snow.style.animationDelay = -(Math.random() * 15) + "s";
+  snow.style.opacity = 0.4 + Math.random() * 0.6;
+  container.appendChild(snow);
+}
+
+function openGift() {
+  const gift = document.getElementById("giftMessage");
+  gift.style.display = "block";
+
+  for (let i = 0; i < 70; i++) {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.textContent = ["✨", "🎉", "⭐", "🎊"][Math.floor(Math.random() * 4)];
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.fontSize = (15 + Math.random() * 20) + "px";
+    confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 5000);
+  }
+}
+
+async function sharePage() {
+  const shareData = {
+    title: "Joyeux Noël et Bonne Année 2027",
+    text: "Découvre mes vœux de Noël et de Bonne Année 2027 🎄🎁",
+    url: window.location.href
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {}
+  } else if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(
+        shareData.text + " " + shareData.url
+      );
+      alert("Lien copié !");
+    } catch (error) {
+      prompt("Copie ce lien :", shareData.url);
+    }
+  } else {
+    prompt("Copie ce lien :", shareData.url);
+  }
+}
+
+function shareWhatsApp() {
+  const message =
+    "🎄 Joyeux Noël et Bonne Année 2027 ! 🎁\n\n" +
+    "Découvre mes vœux et ouvre ton cadeau ici :\n" +
+    window.location.href +
+    "\n\nSigné : Lefa_Kayembe";
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+  </html>
+    
